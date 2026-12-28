@@ -13,8 +13,15 @@ const nextConfig: NextConfig = {
   },
   // Proxy del mismo origen para el navegador cuando no hay NEXT_PUBLIC_API_URL (ver src/api/navegador.ts).
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${apiUrl}/api/:path*` }];
+    const agenteUrl = process.env.AGENTE_URL?.replace(/\/+$/, "");
+    return [
+      { source: "/api/:path*", destination: `${apiUrl}/api/:path*` },
+      // Asistente del chat (servicio Python aparte).
+      ...(agenteUrl ? [{ source: "/agente/:path*", destination: `${agenteUrl}/:path*` }] : []),
+    ];
   },
+  // Una respuesta del asistente puede tardar más que los 30 s por defecto si el backend duerme.
+  experimental: { proxyTimeout: 90_000 },
 };
 
 export default nextConfig;

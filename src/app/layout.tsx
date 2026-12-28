@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Martian_Mono } from "next/font/google";
+import { ChatCine } from "@/components/ChatCine/ChatCine";
 import { Encabezado } from "@/components/Encabezado/Encabezado";
 import { Pie } from "@/components/Pie/Pie";
 import { entorno } from "@/config/entorno";
@@ -47,6 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Pie />
+        {/* Sin AGENTE_URL no hay asistente al que preguntar: no se muestra el botón. */}
+        {process.env.AGENTE_URL && <ChatCine />}
       </body>
     </html>
   );

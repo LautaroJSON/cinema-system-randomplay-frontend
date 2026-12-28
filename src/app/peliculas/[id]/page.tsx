@@ -58,7 +58,7 @@ export default async function FichaPelicula({ params }: Props) {
     cargarPelicula(id),
     GUID.test(id) ? armarHorariosPorSucursal(id, { listarSucursalesHoy, listarHorariosHoy }) : null,
   ]);
-  const { titulo, duracionMinutos, clasificacion, sinopsis } = pelicula;
+  const { titulo, duracionMinutos, clasificacion, sinopsis, generos } = pelicula;
   const grupos = horarios?.tipo === "ok" ? horarios.grupos : [];
   const jsonLd = construirJsonLd(pelicula, grupos, entorno.siteUrl);
 
@@ -78,6 +78,7 @@ export default async function FichaPelicula({ params }: Props) {
             <EtiquetaPegada titulo={clasificacion.descripcion} inclinacion={-1}>
               {clasificacion.etiqueta}
             </EtiquetaPegada>
+            {generos.length > 0 && <span>{generos.join(" · ")}</span>}
           </div>
         </Caratula>
 

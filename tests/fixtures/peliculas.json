@@ -5,7 +5,8 @@
     "duracionMinutos": 95,
     "clasificacion": "ATP",
     "imagenUrl": null,
-    "sinFuncionesDisponibles": true
+    "sinFuncionesDisponibles": true,
+    "generos": ["Drama"]
   },
   {
     "id": "3f2b6c1e-8a4d-4e2f-9b1a-0c5d7e8f9a01",
@@ -13,7 +14,8 @@
     "duracionMinutos": "118",
     "clasificacion": "Mas13",
     "imagenUrl": null,
-    "sinFuncionesDisponibles": false
+    "sinFuncionesDisponibles": false,
+    "generos": ["Drama"]
   },
   {
     "id": "3f2b6c1e-8a4d-4e2f-9b1a-0c5d7e8f9a03",
@@ -21,7 +23,8 @@
     "duracionMinutos": 104,
     "clasificacion": "Mas21",
     "imagenUrl": null,
-    "sinFuncionesDisponibles": false
+    "sinFuncionesDisponibles": false,
+    "generos": ["Drama"]
   },
   {
     "id": "3f2b6c1e-8a4d-4e2f-9b1a-0c5d7e8f9a04",
@@ -29,7 +32,8 @@
     "duracionMinutos": 132,
     "clasificacion": "Mas16",
     "imagenUrl": null,
-    "sinFuncionesDisponibles": false
+    "sinFuncionesDisponibles": false,
+    "generos": ["Drama"]
   },
   {
     "id": "3f2b6c1e-8a4d-4e2f-9b1a-0c5d7e8f9a05",
@@ -37,6 +41,7 @@
     "duracionMinutos": 88,
     "clasificacion": "Mas18",
     "imagenUrl": null,
-    "sinFuncionesDisponibles": false
+    "sinFuncionesDisponibles": false,
+    "generos": ["Drama"]
   }
 ]

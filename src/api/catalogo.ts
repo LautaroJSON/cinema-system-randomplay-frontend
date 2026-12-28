@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { traducirClasificacion, type Clasificacion } from "@/domain/clasificacion";
 import { normalizarEntero } from "@/domain/formato";
+import { traducirGeneros } from "@/domain/genero";
 import { ESPERA_LECTURA_MS, PAUSA_REINTENTO_MS } from "@/config/experiencia";
 import { pedir } from "./client";
 import type { paths } from "./schema";
@@ -54,11 +55,16 @@ export async function listarPeliculas(): Promise<PeliculaResumen[]> {
 type DetalleApi =
   paths["/api/catalogo/peliculas/{id}"]["get"]["responses"][200]["content"]["application/json"];
 
-export type PeliculaDetalle = PeliculaResumen & { sinopsis: string | null };
+export type PeliculaDetalle = PeliculaResumen & { sinopsis: string | null; generos: string[] };
 
 export function mapearDetalle(detalle: DetalleApi): PeliculaDetalle {
   const sinopsis = detalle.sinopsis.trim();
-  return { ...mapearResumen(detalle), sinopsis: sinopsis || null };
+  // `traducirGeneros` tolera que falte el campo: un backend sin desplegar todavía no lo envía.
+  return {
+    ...mapearResumen(detalle),
+    sinopsis: sinopsis || null,
+    generos: traducirGeneros(detalle.generos),
+  };
 }
 
 // `cache` comparte el pedido entre generateMetadata y la página dentro del mismo render. Espera

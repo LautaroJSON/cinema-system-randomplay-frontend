@@ -44,6 +44,7 @@ const DEMOS_BACKEND = [
     titulo: "Interstellar",
     duracionMinutos: 169,
     clasificacion: "ATP",
+    generos: ["CienciaFiccion", "Aventura", "Drama"],
     sinopsis:
       "En un futuro en el que la Tierra se vuelve inhabitable, un grupo de astronautas viaja a través de un agujero de gusano en busca de un nuevo hogar para la humanidad.",
     imagenUrl: "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg",
@@ -58,6 +59,7 @@ const DEMOS_BACKEND = [
     titulo: "Dune",
     duracionMinutos: 155,
     clasificacion: "Mas13",
+    generos: ["CienciaFiccion", "Aventura", "Accion"],
     sinopsis:
       "Paul Atreides, heredero de una familia noble, llega con los suyos a Arrakis, el planeta desértico del que depende la sustancia más valiosa del universo.",
     imagenUrl: "https://upload.wikimedia.org/wikipedia/en/8/8e/Dune_%282021_film%29.jpg",
@@ -71,6 +73,7 @@ const DEMOS_BACKEND = [
     titulo: "Relatos salvajes",
     duracionMinutos: 122,
     clasificacion: "Mas16",
+    generos: ["Comedia", "Drama", "Suspenso"],
     sinopsis:
       "Seis historias independientes de personas comunes que, empujadas al límite, pierden el control y se dejan llevar por el placer de la venganza.",
     imagenUrl: "https://upload.wikimedia.org/wikipedia/en/5/5e/Relatos_salvajes.jpg",
@@ -82,6 +85,7 @@ const DEMOS_BACKEND = [
     titulo: "El secreto de sus ojos",
     duracionMinutos: 129,
     clasificacion: "Mas16",
+    generos: ["Crimen", "Drama", "Suspenso", "Romance"],
     sinopsis:
       "Un empleado judicial retirado decide escribir una novela sobre un crimen que investigó veinticinco años atrás y que todavía no puede olvidar.",
     imagenUrl:
@@ -92,6 +96,31 @@ const DEMOS_BACKEND = [
 
 const CLASIFICACIONES = ["ATP", "Mas13", "ATP", "Mas16", "Mas13", "ATP", "Mas18"];
 const PRECIOS = ["4500.00", "4800.00", "5200.50"];
+// Los mismos géneros que siembra el backend (DevDataSeeder.PeliculasGhibli.cs).
+const GENEROS = {
+  "Castle in the Sky": ["Animacion", "Aventura", "Fantasia", "Accion"],
+  "Grave of the Fireflies": ["Animacion", "Drama", "Belico"],
+  "My Neighbor Totoro": ["Animacion", "Familiar", "Fantasia"],
+  "Kiki's Delivery Service": ["Animacion", "Familiar", "Fantasia", "Aventura"],
+  "Only Yesterday": ["Animacion", "Drama", "Romance"],
+  "Porco Rosso": ["Animacion", "Aventura", "Comedia", "Accion"],
+  "Pom Poko": ["Animacion", "Comedia", "Fantasia"],
+  "Whisper of the Heart": ["Animacion", "Drama", "Romance"],
+  "Princess Mononoke": ["Animacion", "Fantasia", "Aventura", "Accion"],
+  "My Neighbors the Yamadas": ["Animacion", "Comedia", "Familiar"],
+  "Spirited Away": ["Animacion", "Fantasia", "Aventura", "Familiar"],
+  "The Cat Returns": ["Animacion", "Fantasia", "Aventura", "Comedia"],
+  "Howl's Moving Castle": ["Animacion", "Fantasia", "Romance", "Aventura"],
+  "Tales from Earthsea": ["Animacion", "Fantasia", "Aventura"],
+  Ponyo: ["Animacion", "Familiar", "Fantasia"],
+  Arrietty: ["Animacion", "Familiar", "Fantasia", "Aventura"],
+  "From Up on Poppy Hill": ["Animacion", "Drama", "Romance"],
+  "The Wind Rises": ["Animacion", "Drama", "Romance"],
+  "The Tale of the Princess Kaguya": ["Animacion", "Drama", "Fantasia"],
+  "When Marnie Was There": ["Animacion", "Drama"],
+  "The Red Turtle": ["Animacion", "Drama", "Fantasia"],
+  "Earwig and the Witch": ["Animacion", "Fantasia", "Familiar"],
+};
 
 // GUID determinístico a partir de un texto, para que las funciones no cambien entre corridas.
 function guid(semilla) {
@@ -154,6 +183,7 @@ films.forEach((film, i) => {
     duracionMinutos: film.running_time,
     clasificacion: CLASIFICACIONES[i % CLASIFICACIONES.length],
     imagenUrl: film.image ?? null,
+    generos: GENEROS[film.title] ?? [],
     sinFuncionesDisponibles: sinFunciones,
     sinopsis: film.description,
   });

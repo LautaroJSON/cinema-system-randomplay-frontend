@@ -1,0 +1,91 @@
+.raiz {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(var(--gutter) + env(safe-area-inset-bottom));
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .sobreBarra {
+    bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+
+.abrir,
+.abrir:hover {
+  background: var(--surface-2);
+}
+
+.abrir {
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: min(23rem, calc(100vw - 2 * var(--gutter)));
+  height: min(30rem, 65dvh);
+  background: var(--surface);
+}
+
+.titulo {
+  margin: 0;
+  padding: 0.75rem;
+  border-bottom: var(--borde) solid var(--line);
+}
+
+.mensajes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem;
+}
+
+.cine,
+.cliente {
+  max-width: 90%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cine {
+  align-self: flex-start;
+}
+
+.cliente {
+  align-self: flex-end;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radio);
+  background: var(--surface-2);
+}
+
+.enlace {
+  color: var(--oro);
+  font-weight: 700;
+}
+
+.formulario {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: var(--borde) solid var(--line);
+}
+
+.formulario input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: var(--borde) solid var(--line-strong);
+  border-radius: var(--radio);
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+}

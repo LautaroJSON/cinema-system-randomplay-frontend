@@ -12,12 +12,34 @@ type Mensaje = { de: "cliente" | "cine"; texto: string };
 // En la compra no se ofrece: taparía el mapa y distrae del pago.
 const RUTAS_SIN_CHAT = ["/funciones/", "/carritos/"];
 
+// La leyenda se muestra una vez por visita: espera a que cargue la página y después se va sola.
+const LEYENDA_VISTA = "leyenda-chat-vista";
+const LEYENDA_ESPERA_MS = 1500;
+const LEYENDA_DURA_MS = 12_000;
+
+function marcarLeyendaVista() {
+  try {
+    sessionStorage.setItem(LEYENDA_VISTA, "1");
+  } catch {
+    // Sin almacenamiento (modo privado estricto) la leyenda vuelve a salir: no rompe nada.
+  }
+}
+
+function leyendaYaVista() {
+  try {
+    return sessionStorage.getItem(LEYENDA_VISTA) !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function ChatCine() {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [texto, setTexto] = useState("");
   const [esperando, setEsperando] = useState(false);
+  const [leyenda, setLeyenda] = useState(false);
   const conversacion = useRef<string | null>(null);
   const lista = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLInputElement>(null);
@@ -36,10 +58,38 @@ export function ChatCine() {
   }, [abierto]);
 
   useEffect(() => {
+    if (leyendaYaVista()) return;
+    const mostrar = setTimeout(() => setLeyenda(true), LEYENDA_ESPERA_MS);
+    const ocultar = setTimeout(() => {
+      setLeyenda(false);
+      marcarLeyendaVista();
+    }, LEYENDA_ESPERA_MS + LEYENDA_DURA_MS);
+    return () => {
+      clearTimeout(mostrar);
+      clearTimeout(ocultar);
+    };
+  }, []);
+
+  useEffect(() => {
     if (lista.current) lista.current.scrollTop = lista.current.scrollHeight;
   }, [mensajes, esperando, abierto]);
 
   if (RUTAS_SIN_CHAT.some((prefijo) => ruta.startsWith(prefijo))) return null;
+
+  function descartarLeyenda() {
+    setLeyenda(false);
+    marcarLeyendaVista();
+  }
+
+  function abrir() {
+    descartarLeyenda();
+    setAbierto(true);
+  }
+
+  function cerrar() {
+    setAbierto(false);
+    boton.current?.focus();
+  }
 
   function agregar(de: Mensaje["de"], contenido: string) {
     setMensajes((previos) => [...previos, { de, texto: contenido }]);
@@ -69,7 +119,11 @@ export function ChatCine() {
   }
 
   // En la ficha, el teléfono tiene una barra al pie: el botón va por encima.
-  const clases = [estilos.raiz, ruta.startsWith("/peliculas/") && estilos.sobreBarra];
+  const clases = [
+    estilos.raiz,
+    ruta.startsWith("/peliculas/") && estilos.sobreBarra,
+    abierto && estilos.abierto,
+  ];
 
   return (
     <div className={clases.filter(Boolean).join(" ")}>
@@ -79,9 +133,14 @@ export function ChatCine() {
           className={`sombra-dura ${estilos.panel}`}
           aria-labelledby="chat-cine-titulo"
         >
-          <h2 id="chat-cine-titulo" className={`label ${estilos.titulo}`}>
-            Preguntale al mostrador
-          </h2>
+          <div className={estilos.cabecera}>
+            <h2 id="chat-cine-titulo" className="label">
+              Preguntale al mostrador
+            </h2>
+            <button type="button" className={`boton-secundario ${estilos.cerrar}`} onClick={cerrar}>
+              Cerrar
+            </button>
+          </div>
           {/* Con foco para poder desplazar la charla con el teclado. */}
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
           <div ref={lista} className={estilos.mensajes} role="log" tabIndex={0}>
@@ -126,14 +185,33 @@ export function ChatCine() {
           </form>
         </section>
       )}
+      {leyenda && !abierto && (
+        <div className={`sombra-dura ${estilos.leyenda}`}>
+          <button type="button" className={estilos.invitacion} onClick={abrir}>
+            Charlá con nuestro chatbot: preguntá, reservá o sacate las dudas.
+          </button>
+          <button
+            type="button"
+            className={estilos.descartar}
+            aria-label="Cerrar aviso"
+            onClick={descartarLeyenda}
+          >
+            ✕
+          </button>
+        </div>
+      )}
       <button
         ref={boton}
         type="button"
-        className={`boton-secundario ${estilos.abrir}`}
+        className={estilos.abrir}
         aria-expanded={abierto}
         aria-controls={abierto ? "chat-cine" : undefined}
-        onClick={() => setAbierto(!abierto)}
+        onClick={abierto ? cerrar : abrir}
       >
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 4h18v13H10l-5 4v-4H3z" stroke="currentColor" strokeWidth="2" />
+          <path d="M7 9h10M7 12.5h6" stroke="currentColor" strokeWidth="2" />
+        </svg>
         {abierto ? "Cerrar chat" : "Preguntar"}
       </button>
     </div>

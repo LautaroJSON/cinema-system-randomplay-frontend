@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChatCine } from "@/components/ChatCine/ChatCine";
 import { server } from "../msw/setup";
 
@@ -16,6 +16,10 @@ async function preguntar(texto: string) {
 describe("ChatCine", () => {
   beforeEach(() => {
     ruta = "/";
+    sessionStorage.clear();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it("envía la pregunta y conserva el id de la conversación", async () => {
@@ -58,5 +62,35 @@ describe("ChatCine", () => {
     render(<ChatCine />);
 
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("muestra la leyenda un rato y no la repite en la misma visita", () => {
+    vi.useFakeTimers();
+    const { unmount } = render(<ChatCine />);
+    expect(screen.queryByText(/Charlá con nuestro chatbot/)).not.toBeInTheDocument();
+
+    act(() => vi.advanceTimersByTime(1500));
+    expect(screen.getByText(/Charlá con nuestro chatbot/)).toBeInTheDocument();
+
+    act(() => vi.advanceTimersByTime(12_000));
+    expect(screen.queryByText(/Charlá con nuestro chatbot/)).not.toBeInTheDocument();
+
+    unmount();
+    render(<ChatCine />);
+    act(() => vi.advanceTimersByTime(1500));
+    expect(screen.queryByText(/Charlá con nuestro chatbot/)).not.toBeInTheDocument();
+  });
+
+  it("abre el chat desde la leyenda y lo cierra desde la cabecera", () => {
+    vi.useFakeTimers();
+    render(<ChatCine />);
+    act(() => vi.advanceTimersByTime(1500));
+
+    fireEvent.click(screen.getByRole("button", { name: /Charlá con nuestro chatbot/ }));
+    expect(screen.getByRole("textbox", { name: "Tu pregunta" })).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Preguntar" })).toHaveFocus();
   });
 });

@@ -36,6 +36,7 @@ describe("mapearResumen: imagenUrl", () => {
     titulo: "Interstellar",
     duracionMinutos: 169,
     clasificacion: "ATP",
+    generos: [],
     sinFuncionesDisponibles: false,
   };
 

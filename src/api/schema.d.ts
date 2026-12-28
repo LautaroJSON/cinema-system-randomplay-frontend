@@ -1044,6 +1044,8 @@ export interface components {
             imagenUrl: null | string;
             /** @description `true` si hoy no quedan funciones de la película. */
             sinFuncionesDisponibles: boolean;
+            /** @description Géneros de la película, por ejemplo `Accion` o `CienciaFiccion`; puede estar vacía. */
+            generos: string[];
         };
         PeliculaListItemResponse: {
             /** Format: uuid */
@@ -1060,6 +1062,8 @@ export interface components {
             imagenUrl: null | string;
             /** @description `true` si hoy no quedan funciones de la película. */
             sinFuncionesDisponibles: boolean;
+            /** @description Géneros de la película, por ejemplo `Accion` o `CienciaFiccion`; puede estar vacía. */
+            generos: string[];
         };
         /** @description Error en formato RFC 9457. Los errores de negocio agregan `codigo` y, según el caso, `errors` (pedido-invalido: campo → mensajes), `asientos` (asientos-inexistentes, asientos-no-disponibles: lista de {fila, numero}) o `estadoActual` (carrito-no-activo: Abandonado o Expirado). */
         ProblemDetails: {

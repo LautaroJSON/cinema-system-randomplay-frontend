@@ -177,6 +177,12 @@
   border-top: var(--borde) solid var(--line);
 }
 
+.aviso {
+  padding: 0 0.75rem 0.75rem;
+  color: var(--paper-muted);
+  font-size: var(--fs-label);
+}
+
 .formulario input {
   flex: 1;
   min-width: 0;

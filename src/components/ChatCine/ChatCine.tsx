@@ -183,6 +183,9 @@ export function ChatCine() {
               Enviar
             </button>
           </form>
+          <p className={estilos.aviso}>
+            Guardamos tus preguntas durante 30 días para mejorar el servicio.
+          </p>
         </section>
       )}
       {leyenda && !abierto && (
